@@ -1,0 +1,20 @@
+[package]
+name = "port-guardian-desktop"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+authors = ["ToolForge Contributors"]
+description = "Tauri v2 desktop application for PortGuardian — real-time open ports, owning processes, connections, and exposure risk monitor."
+
+[lib]
+name = "port_guardian_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+port-guardian-core = { path = "../crates/port-guardian-core" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tauri = { version = "2", features = [] }

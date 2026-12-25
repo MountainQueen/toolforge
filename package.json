@@ -27,6 +27,9 @@
     "build:startup-map:win": "npm run build:win-x64 --workspace=@toolforge/startup-map",
     "header-hawk": "./tools/header-hawk/dist/header-hawk",
     "demo:header-hawk": "npm run demo --workspace=@toolforge/header-hawk",
-    "build:header-hawk:win": "npm run build:win-x64 --workspace=@toolforge/header-hawk"
+    "build:header-hawk:win": "npm run build:win-x64 --workspace=@toolforge/header-hawk",
+    "port-guardian": "./tools/port-guardian/target/release/port-guardian",
+    "scan:port-guardian": "npm run scan --workspace=@toolforge/port-guardian",
+    "demo:port-guardian": "npm run demo --workspace=@toolforge/port-guardian"
   }
 }

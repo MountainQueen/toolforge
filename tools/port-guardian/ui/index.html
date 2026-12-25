@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PortGuardian — Open Ports &amp; Connections Monitor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>PortGuardian</h1>
+        <p id="subtitle" class="muted">Real-time open ports, owning processes, connections &amp; exposure guard</p>
+      </div>
+      <div class="actions">
+        <button id="btnScan" class="btn primary">Scan Now</button>
+        <label class="toggle">
+          <input id="autoRefresh" type="checkbox" />
+          <span>Auto-refresh (3s)</span>
+        </label>
+        <button id="btnDemo" class="btn">Load Demo</button>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <button class="kpi active" data-tab="listening">
+        <span>Listening Ports</span>
+        <strong id="kpiListening">0</strong>
+      </button>
+      <button class="kpi" data-tab="exposed">
+        <span>Public Exposed (0.0.0.0)</span>
+        <strong id="kpiExposed" class="warn">0</strong>
+      </button>
+      <button class="kpi" data-tab="connections">
+        <span>Active Connections</span>
+        <strong id="kpiConns">0</strong>
+      </button>
+      <button class="kpi" data-tab="risks">
+        <span>Critical / High Risks</span>
+        <strong id="kpiRisks" class="crit">0</strong>
+      </button>
+      <button class="kpi" data-tab="changes">
+        <span>Live Changes</span>
+        <strong id="kpiChanges" class="accent">0</strong>
+      </button>
+    </section>
+
+    <section class="toolbar">
+      <input id="search" type="search" placeholder="Filter by port, process name, PID, IP address, or risk reason..." />
+      <select id="protoFilter">
+        <option value="all">All Protocols</option>
+        <option value="tcp">TCP / TCP6</option>
+        <option value="udp">UDP / UDP6</option>
+      </select>
+    </section>
+
+    <main class="workspace">
+      <div class="table-wrap">
+        <table id="socketTable">
+          <thead>
+            <tr>
+              <th>Proto</th>
+              <th>Local Endpoint</th>
+              <th>Remote Endpoint</th>
+              <th>State</th>
+              <th>PID</th>
+              <th>Process</th>
+              <th>Exposure</th>
+              <th>Risk</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <aside class="inspector">
+        <h2>Socket &amp; Process Inspector</h2>
+        <div id="inspectorContent" class="inspector-body muted">
+          Select any port or connection row to inspect its command line, executable path, exposure details, and actions.
+        </div>
+        <div class="inspector-actions">
+          <button id="btnKill" class="btn danger" disabled>Terminate Process (PID)</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer id="statusBar" class="statusbar">Ready</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

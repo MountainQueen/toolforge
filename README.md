@@ -12,6 +12,7 @@ An open-source monorepo of practical developer, testing, and reliability tools â
 | **[CrashLens](./tools/crash-lens)** | C#, .NET 8 | Collects post-mortem crash diagnostic bundles: exception chains, annotated call stacks, OS event logs, secret-redacted app logs, and system specs (`.zip` / HTML / JSON / Markdown). | [README](./tools/crash-lens/README.md) |
 | **[StartupMap](./tools/startup-map)** | C#, .NET 8, WPF | Visualizes Windows startup mechanisms (Scheduled Tasks, Auto-Start Services, Startup folders, Registry Run keys), tracks changes since last run, and flags suspicious persistence entries. | [README](./tools/startup-map/README.md) |
 | **[HeaderHawk](./tools/header-hawk)** | Go 1.22+, CLI | Audits HTTP security headers, CSP directives, active CORS reflection, cookie flags, and TLS/certificates with 0â€“100 scoring and fix recommendations. | [README](./tools/header-hawk/README.md) |
+| **[PortGuardian](./tools/port-guardian)** | Rust, Tauri v2 | Monitors open listening ports, owning processes, active TCP/UDP connections, public exposure risks, and real-time port diffs (Desktop GUI + CLI). | [README](./tools/port-guardian/README.md) |
 
 > More tools are added inside `tools/` as independent workspace packages sharing one convenient root build.
 
@@ -103,6 +104,19 @@ npm run header-hawk -- --html ./reports/headers.html https://yourdomain.com
 
 # Cross-compile static Windows x64 binary (dist/win-x64/header-hawk.exe)
 npm run build:header-hawk:win
+```
+
+### PortGuardian
+
+```bash
+# Scan currently open ports, owning processes & exposure risks
+npm run scan:port-guardian
+
+# Run demo posture report with exposed DB alerts & port diff
+npm run demo:port-guardian
+
+# Build Tauri v2 desktop app (requires WebView2 on Windows or WebKit2GTK 4.1 on Linux)
+npm run tauri:build --workspace=@toolforge/port-guardian
 ```
 
 ## Monorepo Scripts

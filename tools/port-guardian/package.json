@@ -1,0 +1,16 @@
+{
+  "name": "@toolforge/port-guardian",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rust / Tauri desktop & CLI monitor for open ports, owning processes, active network connections, exposure risks, and live port-change diffs.",
+  "license": "MIT",
+  "scripts": {
+    "build": "cargo build --release --workspace",
+    "test": "cargo test --workspace",
+    "demo": "cargo run --release -p port-guardian-cli -- --demo",
+    "scan": "cargo run --release -p port-guardian-cli -- scan",
+    "tauri:dev": "cargo run --manifest-path src-tauri/Cargo.toml",
+    "tauri:build": "cargo build --release --manifest-path src-tauri/Cargo.toml",
+    "clean": "cargo clean && rm -rf src-tauri/target dist"
+  }
+}
