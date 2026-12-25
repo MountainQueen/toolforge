@@ -1,0 +1,21 @@
+{
+  "name": "toolforge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source collection of practical developer & QA tools built with a unified monorepo workflow.",
+  "license": "MIT",
+  "workspaces": [
+    "tools/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "clean": "npm run clean --workspaces --if-present",
+    "offline-tester": "node tools/offline-first-tester/dist/cli.bundle.mjs",
+    "demo:offline-tester": "node tools/offline-first-tester/dist/cli.bundle.mjs --demo"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "@toolforge/offline-first-tester",
+  "version": "1.0.0",
+  "description": "Playwright + Node.js chaos testing tool that simulates internet outages, packet loss, slow DNS, and unstable connections to audit web app resilience.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "offline-first-tester": "./dist/cli.bundle.mjs",
+    "oft": "./dist/cli.bundle.mjs"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc && esbuild src/cli.ts --bundle --platform=node --format=esm --target=node20 --packages=external --outfile=dist/cli.bundle.mjs && chmod +x dist/cli.bundle.mjs",
+    "test": "node --test test/*.test.mjs",
+    "demo": "node dist/cli.bundle.mjs --demo",
+    "install-browser": "playwright-core install chromium",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "playwright-core": "^1.51.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "esbuild": "^0.25.1",
+    "typescript": "^5.8.2"
+  },
+  "keywords": [
+    "playwright",
+    "offline-first",
+    "network-chaos",
+    "packet-loss",
+    "slow-dns",
+    "resilience-testing",
+    "qa",
+    "nodejs"
+  ]
+}
