@@ -1,0 +1,13 @@
+{
+  "name": "@toolforge/config-diff",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Python CLI tool for comparing dev, staging, and production configuration files (.env, JSON, YAML, TOML, INI) and catching drift or prod security mistakes.",
+  "license": "MIT",
+  "scripts": {
+    "build": "python3 -m compileall -q src tests",
+    "test": "PYTHONPATH=src python3 -m unittest discover -s tests -v",
+    "demo": "PYTHONPATH=src python3 -m config_diff --demo",
+    "clean": "find . -name '__pycache__' -type d -exec rm -rf {} +"
+  }
+}

@@ -13,6 +13,11 @@ An open-source monorepo of practical developer, testing, and reliability tools �
 | **[StartupMap](./tools/startup-map)** | C#, .NET 8, WPF | Visualizes Windows startup mechanisms (Scheduled Tasks, Auto-Start Services, Startup folders, Registry Run keys), tracks changes since last run, and flags suspicious persistence entries. | [README](./tools/startup-map/README.md) |
 | **[HeaderHawk](./tools/header-hawk)** | Go 1.22+, CLI | Audits HTTP security headers, CSP directives, active CORS reflection, cookie flags, and TLS/certificates with 0–100 scoring and fix recommendations. | [README](./tools/header-hawk/README.md) |
 | **[PortGuardian](./tools/port-guardian)** | Rust, Tauri v2 | Monitors open listening ports, owning processes, active TCP/UDP connections, public exposure risks, and real-time port diffs (Desktop GUI + CLI). | [README](./tools/port-guardian/README.md) |
+| **[WorkflowDoctor](./tools/workflow-doctor)** | TypeScript, YAML | Audits and optimizes GitHub Actions workflows for security (permissions, pinning, injection), caching, concurrency, timeouts, and deprecated actions. | [README](./tools/workflow-doctor/README.md) |
+| **[DockerSlim](./tools/docker-slim)** | Go 1.22+, Docker | Analyzes Dockerfiles, live Docker images, and `docker save` `.tar` archives for layer bloat, wasted/overwritten bytes, cache-busting, and container security. | [README](./tools/docker-slim/README.md) |
+| **[ConfigDiff](./tools/config-diff)** | Python 3.11+, CLI | Compares `dev`, `staging`, and `prod` configs (`.env`, JSON, YAML, TOML, INI) to catch drift, missing prod keys, type mismatches, and leaked/reused secrets. | [README](./tools/config-diff/README.md) |
+| **[FlakyHunter](./tools/flaky-hunter)** | Node.js, Playwright | Hunts flaky automated tests via repeated runs or Playwright JSON reports, builds pass/fail heatmaps, and exports CI quarantine manifests. | [README](./tools/flaky-hunter/README.md) |
+| **[RepoStarter](./tools/repo-starter)** | TypeScript, CLI | Scaffolds production-ready open-source repos (`node-ts`, `go-cli`, `python-cli`, `dotnet-cli`, `rust-cli`) with hardened CI/CD, tests, LICENSE, and Dockerfiles. | [README](./tools/repo-starter/README.md) |
 
 > More tools are added inside `tools/` as independent workspace packages sharing one convenient root build.
 
@@ -117,6 +122,25 @@ npm run demo:port-guardian
 
 # Build Tauri v2 desktop app (requires WebView2 on Windows or WebKit2GTK 4.1 on Linux)
 npm run tauri:build --workspace=@toolforge/port-guardian
+```
+
+### DevOps & GitHub Automation Suite
+
+```bash
+# WorkflowDoctor — audit GitHub Actions workflows
+npm run demo:workflow-doctor
+
+# DockerSlim — analyze Dockerfiles & image .tar layers
+npm run demo:docker-slim
+
+# ConfigDiff — compare dev / staging / prod configs with secret masking
+npm run demo:config-diff
+
+# FlakyHunter — hunt flaky Playwright & CLI tests with pass/fail heatmaps
+npm run demo:flaky-hunter
+
+# RepoStarter — scaffold production-ready repos with CI/CD & tests
+npm run demo:repo-starter
 ```
 
 ## Monorepo Scripts

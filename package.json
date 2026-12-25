@@ -30,6 +30,16 @@
     "build:header-hawk:win": "npm run build:win-x64 --workspace=@toolforge/header-hawk",
     "port-guardian": "./tools/port-guardian/target/release/port-guardian",
     "scan:port-guardian": "npm run scan --workspace=@toolforge/port-guardian",
-    "demo:port-guardian": "npm run demo --workspace=@toolforge/port-guardian"
+    "demo:port-guardian": "npm run demo --workspace=@toolforge/port-guardian",
+    "workflow-doctor": "node tools/workflow-doctor/dist/cli.bundle.mjs",
+    "demo:workflow-doctor": "node tools/workflow-doctor/dist/cli.bundle.mjs --demo",
+    "docker-slim": "./tools/docker-slim/dist/docker-slim",
+    "demo:docker-slim": "npm run demo --workspace=@toolforge/docker-slim",
+    "build:docker-slim:win": "npm run build:win-x64 --workspace=@toolforge/docker-slim",
+    "demo:config-diff": "npm run demo --workspace=@toolforge/config-diff",
+    "flaky-hunter": "node tools/flaky-hunter/dist/cli.bundle.mjs",
+    "demo:flaky-hunter": "node tools/flaky-hunter/dist/cli.bundle.mjs --demo --runs 4",
+    "repo-starter": "node tools/repo-starter/dist/cli.bundle.mjs",
+    "demo:repo-starter": "node tools/repo-starter/dist/cli.bundle.mjs --list-templates"
   }
 }

@@ -1,0 +1,23 @@
+{
+  "name": "@toolforge/flaky-hunter",
+  "version": "1.0.0",
+  "description": "Node.js + Playwright flaky test hunter — runs test suites repeatedly, analyzes Playwright JSON reports, builds pass/fail heatmaps, and exports quarantine manifests.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "flaky-hunter": "./dist/cli.bundle.mjs",
+    "fhunt": "./dist/cli.bundle.mjs"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc && esbuild src/cli.ts --bundle --platform=node --format=esm --target=node20 --packages=external --outfile=dist/cli.bundle.mjs && chmod +x dist/cli.bundle.mjs",
+    "test": "node --test test/*.test.mjs",
+    "demo": "node dist/cli.bundle.mjs --demo --runs 4",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "playwright-core": "^1.51.1"
+  }
+}

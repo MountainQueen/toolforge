@@ -1,0 +1,20 @@
+{
+  "name": "@toolforge/workflow-doctor",
+  "version": "1.0.0",
+  "description": "TypeScript static analyzer and optimizer for GitHub Actions YAML workflows — audits security, caching, concurrency, timeouts, and deprecated actions.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "workflow-doctor": "./dist/cli.bundle.mjs",
+    "wfdoc": "./dist/cli.bundle.mjs"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc && esbuild src/cli.ts --bundle --platform=node --format=esm --target=node20 --outfile=dist/cli.bundle.mjs && chmod +x dist/cli.bundle.mjs",
+    "test": "node --test test/*.test.mjs",
+    "demo": "node dist/cli.bundle.mjs --demo",
+    "clean": "rm -rf dist"
+  }
+}

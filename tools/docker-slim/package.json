@@ -1,0 +1,14 @@
+{
+  "name": "@toolforge/docker-slim",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Go CLI analyzer for Dockerfiles, live Docker images, and OCI/docker-save .tar archives — detects layer bloat, duplicate files, cache busting, and security issues.",
+  "license": "MIT",
+  "scripts": {
+    "build": "go build -o dist/docker-slim ./cmd/docker-slim",
+    "build:win-x64": "GOOS=windows GOARCH=amd64 go build -o dist/win-x64/docker-slim.exe ./cmd/docker-slim",
+    "test": "go test -v ./...",
+    "demo": "go run ./cmd/docker-slim --demo",
+    "clean": "rm -rf dist"
+  }
+}

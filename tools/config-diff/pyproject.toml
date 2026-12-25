@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "toolforge-config-diff"
+version = "1.0.0"
+description = "Zero-dependency Python CLI comparator & drift auditor for dev, staging, and production configurations (.env, JSON, YAML, TOML, INI)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+
+[project.scripts]
+config-diff = "config_diff.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

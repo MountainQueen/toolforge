@@ -1,0 +1,20 @@
+{
+  "name": "@toolforge/repo-starter",
+  "version": "1.0.0",
+  "description": "TypeScript CLI generator for production-ready open-source repositories with CI/CD, tests, security policies, and optional multi-stage Dockerfiles.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "repo-starter": "./dist/cli.bundle.mjs",
+    "rstart": "./dist/cli.bundle.mjs"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc && esbuild src/cli.ts --bundle --platform=node --format=esm --target=node20 --outfile=dist/cli.bundle.mjs && chmod +x dist/cli.bundle.mjs",
+    "test": "node --test test/*.test.mjs",
+    "demo": "node dist/cli.bundle.mjs --list-templates",
+    "clean": "rm -rf dist"
+  }
+}
