@@ -1,0 +1,13 @@
+{
+  "name": "@toolforge/dependency-radar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Python CLI dependency & vulnerability radar powered by the GitHub Advisory Database API with supply-chain heuristics and SARIF/HTML/JSON reports.",
+  "license": "MIT",
+  "scripts": {
+    "build": "python3 -m compileall -q src tests",
+    "test": "PYTHONPATH=src python3 -m unittest discover -s tests -v",
+    "demo": "PYTHONPATH=src python3 -m dependency_radar --demo",
+    "clean": "find . -name '__pycache__' -type d -exec rm -rf {} +"
+  }
+}

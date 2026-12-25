@@ -1,0 +1,16 @@
+[package]
+name = "log-sanitizer"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+authors = ["ToolForge Contributors"]
+description = "High-speed Rust + Regex CLI & library for detecting and redacting secrets and PII (API keys, JWTs, passwords, emails, Luhn-verified credit cards, SSNs, IPs) in log files and streams."
+
+[[bin]]
+name = "log-sanitizer"
+path = "src/main.rs"
+
+[dependencies]
+regex = "1.11"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"

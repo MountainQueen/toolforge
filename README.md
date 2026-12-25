@@ -18,6 +18,10 @@ An open-source monorepo of practical developer, testing, and reliability tools �
 | **[ConfigDiff](./tools/config-diff)** | Python 3.11+, CLI | Compares `dev`, `staging`, and `prod` configs (`.env`, JSON, YAML, TOML, INI) to catch drift, missing prod keys, type mismatches, and leaked/reused secrets. | [README](./tools/config-diff/README.md) |
 | **[FlakyHunter](./tools/flaky-hunter)** | Node.js, Playwright | Hunts flaky automated tests via repeated runs or Playwright JSON reports, builds pass/fail heatmaps, and exports CI quarantine manifests. | [README](./tools/flaky-hunter/README.md) |
 | **[RepoStarter](./tools/repo-starter)** | TypeScript, CLI | Scaffolds production-ready open-source repos (`node-ts`, `go-cli`, `python-cli`, `dotnet-cli`, `rust-cli`) with hardened CI/CD, tests, LICENSE, and Dockerfiles. | [README](./tools/repo-starter/README.md) |
+| **[DependencyRadar](./tools/dependency-radar)** | Python 3.11+, GitHub API | Scans multi-ecosystem manifests (`npm`, `pip`, `go`, `nuget`, `rust`), queries the GitHub Advisory Database API, flags typosquatting, and exports SARIF/HTML/JSON. | [README](./tools/dependency-radar/README.md) |
+| **[SandboxWatch](./tools/sandbox-watch)** | C#, .NET 8, ETW | Monitors process launches, filesystem mutations, dropped executables, and Windows ETW telemetry inside a sandbox with behavioral IOC risk scoring. | [README](./tools/sandbox-watch/README.md) |
+| **[AuthFlow Tester](./tools/authflow-tester)** | Node.js, Playwright | Defensive auditor for login flows, session cookie flags, session-ID rotation, server-side logout invalidation, and RBAC privilege boundaries. | [README](./tools/authflow-tester/README.md) |
+| **[LogSanitizer](./tools/log-sanitizer)** | Rust, Regex | High-speed scanner & redactor for secrets (AWS, GitHub, JWT, DB URIs, Bearer) and PII (emails, Luhn-verified cards, SSNs, IPs) in logs and streams. | [README](./tools/log-sanitizer/README.md) |
 
 > More tools are added inside `tools/` as independent workspace packages sharing one convenient root build.
 
@@ -141,6 +145,22 @@ npm run demo:flaky-hunter
 
 # RepoStarter — scaffold production-ready repos with CI/CD & tests
 npm run demo:repo-starter
+```
+
+### Cybersecurity Suite
+
+```bash
+# DependencyRadar — multi-ecosystem vulnerability & typosquatting radar
+npm run demo:dependency-radar
+
+# SandboxWatch — behavioral process/file/ETW sandbox monitor
+npm run demo:sandbox-watch
+
+# AuthFlow Tester — Playwright auth, session rotation & RBAC auditor
+npm run demo:authflow-tester
+
+# LogSanitizer — Rust/Regex secrets & PII redactor
+npm run demo:log-sanitizer
 ```
 
 ## Monorepo Scripts

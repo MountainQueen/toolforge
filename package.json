@@ -40,6 +40,13 @@
     "flaky-hunter": "node tools/flaky-hunter/dist/cli.bundle.mjs",
     "demo:flaky-hunter": "node tools/flaky-hunter/dist/cli.bundle.mjs --demo --runs 4",
     "repo-starter": "node tools/repo-starter/dist/cli.bundle.mjs",
-    "demo:repo-starter": "node tools/repo-starter/dist/cli.bundle.mjs --list-templates"
+    "demo:repo-starter": "node tools/repo-starter/dist/cli.bundle.mjs --list-templates",
+    "demo:dependency-radar": "npm run demo --workspace=@toolforge/dependency-radar",
+    "demo:sandbox-watch": "npm run demo --workspace=@toolforge/sandbox-watch",
+    "build:sandbox-watch:win": "npm run build:win-x64 --workspace=@toolforge/sandbox-watch",
+    "authflow-tester": "node tools/authflow-tester/dist/cli.bundle.mjs",
+    "demo:authflow-tester": "node tools/authflow-tester/dist/cli.bundle.mjs --demo --demo-mode compare",
+    "log-sanitizer": "./tools/log-sanitizer/target/release/log-sanitizer",
+    "demo:log-sanitizer": "npm run demo --workspace=@toolforge/log-sanitizer"
   }
 }

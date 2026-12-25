@@ -1,0 +1,14 @@
+{
+  "name": "@toolforge/sandbox-watch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "C# / .NET / ETW behavioral sandbox monitor tracking process launches, filesystem mutations, dropped executables, and network activity with IOC scoring.",
+  "license": "MIT",
+  "scripts": {
+    "build": "dotnet build SandboxWatch.sln -c Release",
+    "build:win-x64": "dotnet publish src/SandboxWatch.Cli/SandboxWatch.Cli.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o dist/win-x64",
+    "test": "dotnet test SandboxWatch.sln -c Release",
+    "demo": "dotnet run --project src/SandboxWatch.Cli/SandboxWatch.Cli.csproj -c Release -- --demo",
+    "clean": "dotnet clean SandboxWatch.sln && rm -rf dist src/SandboxWatch.Core/bin src/SandboxWatch.Core/obj src/SandboxWatch.Cli/bin src/SandboxWatch.Cli/obj tests/SandboxWatch.Tests/bin tests/SandboxWatch.Tests/obj"
+  }
+}

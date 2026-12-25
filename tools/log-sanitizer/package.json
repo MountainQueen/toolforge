@@ -1,0 +1,13 @@
+{
+  "name": "@toolforge/log-sanitizer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "High-speed Rust / Regex scanner and redactor for secrets and PII in log files and streaming pipelines.",
+  "license": "MIT",
+  "scripts": {
+    "build": "cargo build --release",
+    "test": "cargo test",
+    "demo": "cargo run --release -- --demo",
+    "clean": "cargo clean"
+  }
+}

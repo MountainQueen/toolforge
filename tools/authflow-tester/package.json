@@ -1,0 +1,23 @@
+{
+  "name": "@toolforge/authflow-tester",
+  "version": "1.0.0",
+  "description": "Playwright + Node.js defensive auditor for registration, login, session cookie flags, session rotation, logout invalidation, and RBAC privilege boundaries.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "authflow-tester": "./dist/cli.bundle.mjs",
+    "aft": "./dist/cli.bundle.mjs"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc && esbuild src/cli.ts --bundle --platform=node --format=esm --target=node20 --packages=external --outfile=dist/cli.bundle.mjs && chmod +x dist/cli.bundle.mjs",
+    "test": "node --test test/*.test.mjs",
+    "demo": "node dist/cli.bundle.mjs --demo --demo-mode compare",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "playwright-core": "^1.51.1"
+  }
+}
