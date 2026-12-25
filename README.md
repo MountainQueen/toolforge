@@ -9,6 +9,7 @@ An open-source monorepo of practical developer, testing, and reliability tools â
 | **[OfflineFirst Tester](./tools/offline-first-tester)** | Node.js, TypeScript, Playwright | Simulates internet outages, packet loss, slow DNS, and unstable connections to audit how well web apps survive bad networks. | [README](./tools/offline-first-tester/README.md) |
 | **[DLL Detective](./tools/dll-detective)** | C#, .NET 8, WinAPI | Reveals which DLLs a program loads, traces where they came from, checks digital signatures (`WinVerifyTrust` / Authenticode), and flags missing dependencies & side-loading risks. | [README](./tools/dll-detective/README.md) |
 | **[RegistryTime](./tools/registry-time)** | C#, .NET 8, WinForms | Captures Windows Registry snapshots before & after software installs, diffs added/removed/modified keys & values, alerts on autostart persistence, and exports rollback `.reg` scripts. | [README](./tools/registry-time/README.md) |
+| **[CrashLens](./tools/crash-lens)** | C#, .NET 8 | Collects post-mortem crash diagnostic bundles: exception chains, annotated call stacks, OS event logs, secret-redacted app logs, and system specs (`.zip` / HTML / JSON / Markdown). | [README](./tools/crash-lens/README.md) |
 
 > More tools are added inside `tools/` as independent workspace packages sharing one convenient root build.
 
@@ -64,6 +65,19 @@ npm run build:registry-time:win
 
 # Run unit & diff engine tests
 npm test --workspace=@toolforge/registry-time
+```
+
+### CrashLens
+
+```bash
+# Run built-in multi-layer crash demo
+npm run demo:crash-lens
+
+# Watch any command and auto-capture a .zip crash bundle on failure
+npm run crash-lens -- watch --app MyApp --zip ./reports/crash.zip -- dotnet ./MyApp.dll
+
+# Cross-compile single-file Windows x64 .exe (dist/win-x64/crash-lens.exe)
+npm run build:crash-lens:win
 ```
 
 ## Monorepo Scripts

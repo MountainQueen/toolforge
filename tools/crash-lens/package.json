@@ -1,0 +1,14 @@
+{
+  "name": "@toolforge/crash-lens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "C# / .NET post-mortem crash diagnostic collector: captures exceptions, call stacks, OS event logs, system specs, and portable HTML/JSON/Markdown/.zip bundles.",
+  "license": "MIT",
+  "scripts": {
+    "build": "dotnet build CrashLens.sln -c Release",
+    "build:win-x64": "dotnet publish src/CrashLens.Cli/CrashLens.Cli.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o dist/win-x64",
+    "test": "dotnet test CrashLens.sln -c Release",
+    "demo": "dotnet run --project src/CrashLens.Cli/CrashLens.Cli.csproj -c Release -- --demo",
+    "clean": "dotnet clean CrashLens.sln && rm -rf dist src/CrashLens.Core/bin src/CrashLens.Core/obj src/CrashLens.Cli/bin src/CrashLens.Cli/obj tests/CrashLens.Tests/bin tests/CrashLens.Tests/obj"
+  }
+}

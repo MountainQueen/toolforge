@@ -20,6 +20,9 @@
     "dll-detective": "dotnet run --project tools/dll-detective/src/DllDetective/DllDetective.csproj -c Release --",
     "demo:dll-detective": "dotnet run --project tools/dll-detective/src/DllDetective/DllDetective.csproj -c Release -- --demo",
     "build:dll-detective:win": "npm run build:win-x64 --workspace=@toolforge/dll-detective",
-    "build:registry-time:win": "npm run build:win-x64 --workspace=@toolforge/registry-time"
+    "build:registry-time:win": "npm run build:win-x64 --workspace=@toolforge/registry-time",
+    "crash-lens": "dotnet run --project tools/crash-lens/src/CrashLens.Cli/CrashLens.Cli.csproj -c Release --",
+    "demo:crash-lens": "dotnet run --project tools/crash-lens/src/CrashLens.Cli/CrashLens.Cli.csproj -c Release -- --demo",
+    "build:crash-lens:win": "npm run build:win-x64 --workspace=@toolforge/crash-lens"
   }
 }

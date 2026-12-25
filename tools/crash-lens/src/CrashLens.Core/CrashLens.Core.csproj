@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12</LangVersion>
+    <RootNamespace>CrashLens.Core</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>ToolForge Contributors</Authors>
+    <Description>Drop-in .NET crash diagnostics library: captures exceptions, stack traces, OS event logs, system metrics, secret-redacted app logs, and portable .zip/HTML/Markdown bundles.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+
+</Project>
