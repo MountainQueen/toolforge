@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12</LangVersion>
+    <AssemblyName>dll-detective</AssemblyName>
+    <RootNamespace>DllDetective</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>ToolForge Contributors</Authors>
+    <Description>Inspects DLLs loaded by a Windows executable or running process, traces where they come from, checks digital signatures via WinAPI/Authenticode, and flags missing dependencies.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
+  </ItemGroup>
+
+</Project>

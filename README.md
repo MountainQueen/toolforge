@@ -7,6 +7,7 @@ An open-source monorepo of practical developer, testing, and reliability tools â
 | Tool | Stack | Description | Docs |
 | :--- | :--- | :--- | :--- |
 | **[OfflineFirst Tester](./tools/offline-first-tester)** | Node.js, TypeScript, Playwright | Simulates internet outages, packet loss, slow DNS, and unstable connections to audit how well web apps survive bad networks. | [README](./tools/offline-first-tester/README.md) |
+| **[DLL Detective](./tools/dll-detective)** | C#, .NET 8, WinAPI | Reveals which DLLs a program loads, traces where they came from, checks digital signatures (`WinVerifyTrust` / Authenticode), and flags missing dependencies & side-loading risks. | [README](./tools/dll-detective/README.md) |
 
 > More tools are added inside `tools/` as independent workspace packages sharing one convenient root build.
 
@@ -39,6 +40,19 @@ npm run offline-tester -- --url https://example.com --html ./reports/report.html
 
 # CI quality gate (fails with exit code 1 if resilience score < 70)
 npm run offline-tester -- --url http://localhost:3000 --fail-under 70 --json ./reports/report.json
+```
+
+### DLL Detective
+
+```bash
+# Run built-in synthetic PE demo (shows missing DLLs, x86/x64 mismatch, side-loading risks)
+npm run demo:dll-detective
+
+# Inspect any Windows executable or DLL
+npm run dll-detective -- /path/to/app.exe --html ./reports/dll-report.html
+
+# Cross-compile single-file Windows x64 .exe (dist/win-x64/dll-detective.exe)
+npm run build:dll-detective:win
 ```
 
 ## Monorepo Scripts

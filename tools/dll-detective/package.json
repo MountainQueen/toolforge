@@ -1,0 +1,15 @@
+{
+  "name": "@toolforge/dll-detective",
+  "version": "1.0.0",
+  "private": true,
+  "description": "C# / WinAPI tool that inspects loaded and imported DLLs, traces their origin, checks Authenticode digital signatures, and detects missing dependencies.",
+  "license": "MIT",
+  "scripts": {
+    "build": "dotnet build DllDetective.sln -c Release",
+    "build:win-x64": "dotnet publish src/DllDetective/DllDetective.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o dist/win-x64",
+    "build:win-x64-standalone": "dotnet publish src/DllDetective/DllDetective.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -o dist/win-x64-standalone",
+    "test": "dotnet test DllDetective.sln -c Release",
+    "demo": "dotnet run --project src/DllDetective/DllDetective.csproj -c Release -- --demo",
+    "clean": "dotnet clean DllDetective.sln && rm -rf dist src/DllDetective/bin src/DllDetective/obj tests/DllDetective.Tests/bin tests/DllDetective.Tests/obj"
+  }
+}

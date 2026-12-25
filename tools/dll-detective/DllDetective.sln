@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34330.188
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DllDetective", "src\DllDetective\DllDetective.csproj", "{B9A1D7E4-5F31-4B28-9E10-7C8A4B31E201}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DllDetective.Tests", "tests\DllDetective.Tests\DllDetective.Tests.csproj", "{C4F2E8A9-6A42-4C39-AF21-8D9B5C42F302}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B9A1D7E4-5F31-4B28-9E10-7C8A4B31E201}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B9A1D7E4-5F31-4B28-9E10-7C8A4B31E201}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B9A1D7E4-5F31-4B28-9E10-7C8A4B31E201}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B9A1D7E4-5F31-4B28-9E10-7C8A4B31E201}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C4F2E8A9-6A42-4C39-AF21-8D9B5C42F302}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C4F2E8A9-6A42-4C39-AF21-8D9B5C42F302}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C4F2E8A9-6A42-4C39-AF21-8D9B5C42F302}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C4F2E8A9-6A42-4C39-AF21-8D9B5C42F302}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
