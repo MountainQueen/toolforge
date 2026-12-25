@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>BinaryCompare — Structural PE/ELF Diff</title>
+  <style>
+    :root { --bg:#0b1020; --panel:#121933; --border:#25335c; --text:#e6ecff; --muted:#95a3c7; --blue:#38bdf8; }
+    body { margin:0; padding:22px; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width:1160px; margin:0 auto; display:grid; gap:14px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:18px; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    input { flex:1; min-width:240px; padding:8px 12px; border-radius:8px; border:1px solid var(--border); background:#0d1429; color:var(--text); }
+    button { background:var(--blue); color:#07101f; border:0; border-radius:8px; padding:9px 14px; font-weight:700; cursor:pointer; }
+    button.sec { background:#1d284d; color:var(--text); border:1px solid var(--border); }
+    table { width:100%; border-collapse:collapse; font-size:13px; margin-top:10px; }
+    th, td { text-align:left; padding:8px; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); }
+    .mono { font-family:ui-monospace,Menlo,monospace; }
+    .badge { font-size:11px; font-weight:700; padding:2px 7px; border-radius:6px; }
+    .badge.added { background:rgba(34,197,94,.2); color:#4ade80; }
+    .badge.removed { background:rgba(239,68,68,.22); color:#f87171; }
+    .badge.modified { background:rgba(234,179,8,.22); color:#facc15; }
+    .badge.unchanged { background:#1e293b; color:#94a3b8; }
+    .alert { color:#fb7185; font-weight:600; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1 style="margin:0 0 10px;">BinaryCompare — Structural Executable Diff</h1>
+      <div class="row">
+        <input id="oldPath" placeholder="Old binary path (PE .exe/.dll or ELF)" />
+        <input id="newPath" placeholder="New binary path (PE .exe/.dll or ELF)" />
+        <button onclick="runCompare()">Compare</button>
+        <button class="sec" onclick="runDemo()">Load Demo Diff</button>
+      </div>
+    </div>
+    <div id="output" class="card" style="color:var(--muted);">Click <strong>Load Demo Diff</strong> or provide two binary paths to compare sections, entropy, and strings.</div>
+  </div>
+  <script>
+    const isTauri = Boolean(window.__TAURI__ && window.__TAURI__.core);
+    function render(r) {
+      const rows = r.sectionDiffs.map((s) =>
+        `<tr><td><span class="badge ${s.status}">${s.status.toUpperCase()}</span></td><td class="mono">${s.name}</td><td class="mono">${s.sizeDelta >= 0 ? '+' : ''}${s.sizeDelta} B</td><td class="mono">${s.entropyDelta >= 0 ? '+' : ''}${s.entropyDelta}</td><td class="${s.packingAlert ? 'alert' : ''}">${s.packingAlert ? 'HIGH ENTROPY / PACKED' : 'OK'}</td></tr>`
+      ).join('');
+      const alerts = r.alerts.map((a) => `<li class="alert">${a}</li>`).join('');
+      document.getElementById('output').innerHTML = `
+        <div style="color:var(--text);">
+          <strong>${r.oldBinary.label}</strong> (${r.oldBinary.format}/${r.oldBinary.architecture}) → <strong>${r.newBinary.label}</strong> (${r.newBinary.format}/${r.newBinary.architecture}) · Size Δ: <code>${r.sizeDelta} B</code>
+          ${alerts ? `<ul>${alerts}</ul>` : ''}
+          <table><thead><tr><th>Status</th><th>Section</th><th>Size Δ</th><th>Entropy Δ</th><th>Heuristic</th></tr></thead><tbody>${rows}</tbody></table>
+        </div>`;
+    }
+    async function runCompare() {
+      if (!isTauri) return alert('File path compare requires the Tauri desktop app.');
+      const r = await window.__TAURI__.core.invoke('compare_files', { oldPath: document.getElementById('oldPath').value, newPath: document.getElementById('newPath').value });
+      render(r);
+    }
+    async function runDemo() {
+      if (isTauri) render(await window.__TAURI__.core.invoke('load_demo_diff'));
+      else document.getElementById('output').textContent = 'Run inside Tauri desktop app or via `binary-compare --demo`.';
+    }
+  </script>
+</body>
+</html>

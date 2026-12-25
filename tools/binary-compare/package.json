@@ -1,0 +1,14 @@
+{
+  "name": "@toolforge/binary-compare",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rust / Tauri v2 structural binary comparator for Windows PE (.exe/.dll) and Linux ELF executables — diffs sections, Shannon entropy, entry points, and extracted strings.",
+  "license": "MIT",
+  "scripts": {
+    "build": "cargo build --release --workspace",
+    "test": "cargo test --workspace",
+    "demo": "cargo run --release -p binary-compare-cli -- --demo",
+    "tauri:build": "cargo build --release --manifest-path src-tauri/Cargo.toml",
+    "clean": "cargo clean && rm -rf src-tauri/target"
+  }
+}

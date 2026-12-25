@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "toolforge-time-shift"
+version = "1.0.0"
+description = "Python + Docker (libfaketime) time-travel test harness for Y2K38, Leap Day, DST transitions, month-end billing, and clock-skew bugs."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+
+[project.scripts]
+time-shift = "time_shift.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

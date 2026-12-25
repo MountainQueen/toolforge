@@ -1,0 +1,15 @@
+[package]
+name = "binary-compare-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "CLI companion for BinaryCompare structural PE/ELF executable diffing."
+
+[[bin]]
+name = "binary-compare"
+path = "src/main.rs"
+
+[dependencies]
+binary-compare-core = { path = "../binary-compare-core" }
+serde_json = "1.0"

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>NetChaos Control Panel</title>
+  <style>
+    :root { --bg:#0b1020; --panel:#121933; --border:#25335c; --text:#e6ecff; --muted:#95a3c7; --blue:#38bdf8; }
+    body { margin:0; padding:20px; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width:980px; margin:0 auto; display:grid; gap:14px; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:18px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; }
+    .stat { background:#0d1429; border:1px solid var(--border); border-radius:8px; padding:10px; }
+    .stat span { display:block; font-size:11px; color:var(--muted); text-transform:uppercase; }
+    .stat strong { font-size:22px; }
+    button { background:#1d284d; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px 12px; cursor:pointer; font-weight:600; margin-right:6px; }
+    button.primary { background:var(--blue); color:#07101f; border-color:transparent; }
+    label { display:block; margin:10px 0 4px; color:var(--muted); font-size:13px; }
+    input[type="range"] { width:100%; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1 style="margin:0 0 6px;">NetChaos Control Panel</h1>
+      <div style="color:var(--muted);font-size:13px;">Live Go Chaos Proxy controller (Admin API: <code>http://127.0.0.1:8889</code>)</div>
+      <div style="margin-top:12px;">
+        <button class="primary" onclick="applyPreset('clean')">Clean</button>
+        <button onclick="applyPreset('3g-flaky')">3G Flaky</button>
+        <button onclick="applyPreset('subway')">Subway Tunnel</button>
+        <button onclick="applyPreset('satellite')">Satellite</button>
+        <button onclick="applyPreset('packet-storm')">Packet Storm</button>
+        <button onclick="applyPreset('offline')">Offline Cut</button>
+      </div>
+    </div>
+    <div class="card">
+      <label>Base Latency: <strong id="vLat">220</strong> ms</label>
+      <input id="lat" type="range" min="0" max="2000" value="220" oninput="pushCfg()" />
+      <label>Jitter: <strong id="vJit">350</strong> ms</label>
+      <input id="jit" type="range" min="0" max="2000" value="350" oninput="pushCfg()" />
+      <label>Packet Drop Rate: <strong id="vDrop">12</strong>%</label>
+      <input id="drop" type="range" min="0" max="100" value="12" oninput="pushCfg()" />
+      <label>Bandwidth Cap: <strong id="vBw">96</strong> KB/s (0 = unlimited)</label>
+      <input id="bw" type="range" min="0" max="1024" value="96" oninput="pushCfg()" />
+    </div>
+    <div class="card grid">
+      <div class="stat"><span>Total Reqs</span><strong id="mTotal">0</strong></div>
+      <div class="stat"><span>Succeeded</span><strong id="mOk" style="color:#4ade80">0</strong></div>
+      <div class="stat"><span>Dropped</span><strong id="mDrop" style="color:#f87171">0</strong></div>
+      <div class="stat"><span>Avg Latency</span><strong id="mAvg">0 ms</strong></div>
+    </div>
+  </div>
+  <script>
+    const ADMIN = 'http://127.0.0.1:8889';
+    const PRESETS = {
+      clean: { latencyMs: 0, jitterMs: 0, dropRate: 0, bandwidthKbps: 0, offline: false },
+      '3g-flaky': { latencyMs: 220, jitterMs: 350, dropRate: 0.12, bandwidthKbps: 96, offline: false },
+      subway: { latencyMs: 400, jitterMs: 800, dropRate: 0.35, bandwidthKbps: 48, offline: false },
+      satellite: { latencyMs: 650, jitterMs: 150, dropRate: 0.05, bandwidthKbps: 180, offline: false },
+      'packet-storm': { latencyMs: 150, jitterMs: 500, dropRate: 0.55, bandwidthKbps: 32, offline: false },
+      offline: { latencyMs: 0, jitterMs: 0, dropRate: 0, bandwidthKbps: 0, offline: true },
+    };
+    async function applyPreset(name) {
+      const p = PRESETS[name];
+      document.getElementById('lat').value = p.latencyMs;
+      document.getElementById('jit').value = p.jitterMs;
+      document.getElementById('drop').value = Math.round(p.dropRate * 100);
+      document.getElementById('bw').value = p.bandwidthKbps;
+      await postConfig({ preset: name, ...p });
+    }
+    async function pushCfg() {
+      const cfg = {
+        preset: 'custom',
+        latencyMs: Number(document.getElementById('lat').value),
+        jitterMs: Number(document.getElementById('jit').value),
+        dropRate: Number(document.getElementById('drop').value) / 100,
+        bandwidthKbps: Number(document.getElementById('bw').value),
+        offline: false,
+      };
+      await postConfig(cfg);
+    }
+    async function postConfig(cfg) {
+      document.getElementById('vLat').textContent = cfg.latencyMs;
+      document.getElementById('vJit').textContent = cfg.jitterMs;
+      document.getElementById('vDrop').textContent = Math.round(cfg.dropRate * 100);
+      document.getElementById('vBw').textContent = cfg.bandwidthKbps;
+      try { await fetch(ADMIN + '/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cfg) }); } catch {}
+    }
+    setInterval(async () => {
+      try {
+        const m = await (await fetch(ADMIN + '/metrics')).json();
+        document.getElementById('mTotal').textContent = m.totalRequests;
+        document.getElementById('mOk').textContent = m.succeeded;
+        document.getElementById('mDrop').textContent = m.dropped;
+        document.getElementById('mAvg').textContent = m.avgLatencyMs + ' ms';
+      } catch {}
+    }, 1000);
+  </script>
+</body>
+</html>

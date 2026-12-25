@@ -22,6 +22,11 @@ An open-source monorepo of practical developer, testing, and reliability tools �
 | **[SandboxWatch](./tools/sandbox-watch)** | C#, .NET 8, ETW | Monitors process launches, filesystem mutations, dropped executables, and Windows ETW telemetry inside a sandbox with behavioral IOC risk scoring. | [README](./tools/sandbox-watch/README.md) |
 | **[AuthFlow Tester](./tools/authflow-tester)** | Node.js, Playwright | Defensive auditor for login flows, session cookie flags, session-ID rotation, server-side logout invalidation, and RBAC privilege boundaries. | [README](./tools/authflow-tester/README.md) |
 | **[LogSanitizer](./tools/log-sanitizer)** | Rust, Regex | High-speed scanner & redactor for secrets (AWS, GitHub, JWT, DB URIs, Bearer) and PII (emails, Luhn-verified cards, SSNs, IPs) in logs and streams. | [README](./tools/log-sanitizer/README.md) |
+| **[NetChaos](./tools/net-chaos)** | Go 1.22+, Tauri v2 | Programmable HTTP/TCP network chaos proxy simulating latency, jitter, packet loss, bandwidth throttling, and blackouts (CLI + Tauri control panel). | [README](./tools/net-chaos/README.md) |
+| **[TimeShift](./tools/time-shift)** | Python 3.11+, Docker | Runs test suites under shifted system clocks (Leap Day, Y2K38, DST transitions, month-end) via Docker `libfaketime` or local clock-injection hooks. | [README](./tools/time-shift/README.md) |
+| **[API Flight Recorder](./tools/api-flight-recorder)** | Node.js 22, SQLite | Records live HTTP API traffic into native `node:sqlite`, redacts secrets & PII on the fly, and replays captured sessions to detect regressions & schema drift. | [README](./tools/api-flight-recorder/README.md) |
+| **[BuildCarbon](./tools/build-carbon)** | Go 1.22+, GitHub Actions | Estimates energy (Wh/kWh) and CO2e carbon footprint of GitHub Actions workflows & historical CI runs, with Green CI optimization recommendations. | [README](./tools/build-carbon/README.md) |
+| **[BinaryCompare](./tools/binary-compare)** | Rust, Tauri v2 | Structural comparator for Windows PE (`.exe`/`.dll`) and Linux ELF executables — diffs sections, size deltas, Shannon entropy (packing), entry points, and strings. | [README](./tools/binary-compare/README.md) |
 
 > More tools are added inside `tools/` as independent workspace packages sharing one convenient root build.
 
@@ -161,6 +166,25 @@ npm run demo:authflow-tester
 
 # LogSanitizer — Rust/Regex secrets & PII redactor
 npm run demo:log-sanitizer
+```
+
+### Testing & Experimental Suite
+
+```bash
+# NetChaos — Go network chaos proxy (latency, jitter, packet drop, blackout)
+npm run demo:net-chaos
+
+# TimeShift — Python / Docker libfaketime clock-skew test runner (Leap Day, Y2K38)
+npm run demo:time-shift
+
+# API Flight Recorder — Node.js 22 + native SQLite HTTP recorder, redactor & replay
+npm run demo:api-flight-recorder
+
+# BuildCarbon — GitHub Actions CI energy & CO2e carbon footprint estimator
+npm run demo:build-carbon
+
+# BinaryCompare — Rust/Tauri PE & ELF structural binary comparator
+npm run demo:binary-compare
 ```
 
 ## Monorepo Scripts

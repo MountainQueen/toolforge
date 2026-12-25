@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "BinaryCompare",
+  "version": "1.0.0",
+  "identifier": "dev.toolforge.binarycompare",
+  "build": { "frontendDist": "../ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{ "title": "BinaryCompare — Structural PE/ELF Diff (Rust + Tauri)", "width": 1240, "height": 800 }]
+  },
+  "bundle": { "active": true, "targets": "all" }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@toolforge/net-chaos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Go programmable HTTP/TCP network chaos proxy + Tauri v2 control panel simulating latency, jitter, packet drops, bandwidth throttling, and blackouts.",
+  "license": "MIT",
+  "scripts": {
+    "build": "go build -o dist/net-chaos ./cmd/net-chaos",
+    "build:win-x64": "GOOS=windows GOARCH=amd64 go build -o dist/win-x64/net-chaos.exe ./cmd/net-chaos",
+    "test": "go test -v ./...",
+    "demo": "go run ./cmd/net-chaos --demo",
+    "tauri:build": "cargo build --release --manifest-path src-tauri/Cargo.toml",
+    "clean": "rm -rf dist src-tauri/target"
+  }
+}

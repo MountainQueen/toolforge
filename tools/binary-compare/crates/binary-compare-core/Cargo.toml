@@ -1,0 +1,10 @@
+[package]
+name = "binary-compare-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Pure-Rust structural binary parser & diff engine for PE32/PE32+ and ELF32/ELF64 executables."
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }

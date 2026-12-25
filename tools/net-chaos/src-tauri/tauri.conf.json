@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "NetChaos",
+  "version": "1.0.0",
+  "identifier": "dev.toolforge.netchaos",
+  "build": { "frontendDist": "../ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{ "title": "NetChaos — Network Chaos Simulator (Go + Tauri)", "width": 1060, "height": 740 }]
+  },
+  "bundle": { "active": true, "targets": "all" }
+}

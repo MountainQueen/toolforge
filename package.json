@@ -47,6 +47,17 @@
     "authflow-tester": "node tools/authflow-tester/dist/cli.bundle.mjs",
     "demo:authflow-tester": "node tools/authflow-tester/dist/cli.bundle.mjs --demo --demo-mode compare",
     "log-sanitizer": "./tools/log-sanitizer/target/release/log-sanitizer",
-    "demo:log-sanitizer": "npm run demo --workspace=@toolforge/log-sanitizer"
+    "demo:log-sanitizer": "npm run demo --workspace=@toolforge/log-sanitizer",
+    "net-chaos": "./tools/net-chaos/dist/net-chaos",
+    "demo:net-chaos": "npm run demo --workspace=@toolforge/net-chaos",
+    "build:net-chaos:win": "npm run build:win-x64 --workspace=@toolforge/net-chaos",
+    "demo:time-shift": "npm run demo --workspace=@toolforge/time-shift",
+    "api-flight-recorder": "node tools/api-flight-recorder/dist/cli.bundle.mjs",
+    "demo:api-flight-recorder": "node tools/api-flight-recorder/dist/cli.bundle.mjs --demo",
+    "build-carbon": "./tools/build-carbon/dist/build-carbon",
+    "demo:build-carbon": "npm run demo --workspace=@toolforge/build-carbon",
+    "build:build-carbon:win": "npm run build:win-x64 --workspace=@toolforge/build-carbon",
+    "binary-compare": "./tools/binary-compare/target/release/binary-compare",
+    "demo:binary-compare": "npm run demo --workspace=@toolforge/binary-compare"
   }
 }

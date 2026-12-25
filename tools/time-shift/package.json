@@ -1,0 +1,13 @@
+{
+  "name": "@toolforge/time-shift",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Python / Docker time-travel test runner for Leap Day, Y2K38, DST transitions, month-end rollovers, and clock skew testing.",
+  "license": "MIT",
+  "scripts": {
+    "build": "python3 -m compileall -q src tests",
+    "test": "PYTHONPATH=src python3 -m unittest discover -s tests -v",
+    "demo": "PYTHONPATH=src python3 -m time_shift --demo",
+    "clean": "find . -name '__pycache__' -type d -exec rm -rf {} +"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@toolforge/build-carbon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Go CLI carbon & energy estimator for GitHub Actions workflows and historical CI runs with Green CI optimization tips.",
+  "license": "MIT",
+  "scripts": {
+    "build": "go build -o dist/build-carbon ./cmd/build-carbon",
+    "build:win-x64": "GOOS=windows GOARCH=amd64 go build -o dist/win-x64/build-carbon.exe ./cmd/build-carbon",
+    "test": "go test -v ./...",
+    "demo": "go run ./cmd/build-carbon --demo",
+    "clean": "rm -rf dist"
+  }
+}

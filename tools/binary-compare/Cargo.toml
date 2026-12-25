@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/binary-compare-core",
+    "crates/binary-compare-cli",
+]
+exclude = ["src-tauri"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+authors = ["ToolForge Contributors"]
