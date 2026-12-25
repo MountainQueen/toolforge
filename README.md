@@ -11,6 +11,7 @@ An open-source monorepo of practical developer, testing, and reliability tools â
 | **[RegistryTime](./tools/registry-time)** | C#, .NET 8, WinForms | Captures Windows Registry snapshots before & after software installs, diffs added/removed/modified keys & values, alerts on autostart persistence, and exports rollback `.reg` scripts. | [README](./tools/registry-time/README.md) |
 | **[CrashLens](./tools/crash-lens)** | C#, .NET 8 | Collects post-mortem crash diagnostic bundles: exception chains, annotated call stacks, OS event logs, secret-redacted app logs, and system specs (`.zip` / HTML / JSON / Markdown). | [README](./tools/crash-lens/README.md) |
 | **[StartupMap](./tools/startup-map)** | C#, .NET 8, WPF | Visualizes Windows startup mechanisms (Scheduled Tasks, Auto-Start Services, Startup folders, Registry Run keys), tracks changes since last run, and flags suspicious persistence entries. | [README](./tools/startup-map/README.md) |
+| **[HeaderHawk](./tools/header-hawk)** | Go 1.22+, CLI | Audits HTTP security headers, CSP directives, active CORS reflection, cookie flags, and TLS/certificates with 0â€“100 scoring and fix recommendations. | [README](./tools/header-hawk/README.md) |
 
 > More tools are added inside `tools/` as independent workspace packages sharing one convenient root build.
 
@@ -89,6 +90,19 @@ npm run build:startup-map:win
 
 # Run unit & diff tests
 npm test --workspace=@toolforge/startup-map
+```
+
+### HeaderHawk
+
+```bash
+# Run built-in HTTPS demo (Hardened A+ vs Misconfigured site)
+npm run demo:header-hawk
+
+# Audit your site with HTML + Markdown reports
+npm run header-hawk -- --html ./reports/headers.html https://yourdomain.com
+
+# Cross-compile static Windows x64 binary (dist/win-x64/header-hawk.exe)
+npm run build:header-hawk:win
 ```
 
 ## Monorepo Scripts

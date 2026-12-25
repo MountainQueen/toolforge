@@ -1,0 +1,14 @@
+{
+  "name": "@toolforge/header-hawk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Go CLI security auditor for HTTP security headers, CSP, CORS, cookie flags, and TLS configuration with actionable reports.",
+  "license": "MIT",
+  "scripts": {
+    "build": "go build -o dist/header-hawk ./cmd/header-hawk",
+    "build:win-x64": "GOOS=windows GOARCH=amd64 go build -o dist/win-x64/header-hawk.exe ./cmd/header-hawk",
+    "test": "go test -v ./...",
+    "demo": "go run ./cmd/header-hawk --demo",
+    "clean": "rm -rf dist"
+  }
+}
