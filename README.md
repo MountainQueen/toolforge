@@ -8,6 +8,7 @@ An open-source monorepo of practical developer, testing, and reliability tools â
 | :--- | :--- | :--- | :--- |
 | **[OfflineFirst Tester](./tools/offline-first-tester)** | Node.js, TypeScript, Playwright | Simulates internet outages, packet loss, slow DNS, and unstable connections to audit how well web apps survive bad networks. | [README](./tools/offline-first-tester/README.md) |
 | **[DLL Detective](./tools/dll-detective)** | C#, .NET 8, WinAPI | Reveals which DLLs a program loads, traces where they came from, checks digital signatures (`WinVerifyTrust` / Authenticode), and flags missing dependencies & side-loading risks. | [README](./tools/dll-detective/README.md) |
+| **[RegistryTime](./tools/registry-time)** | C#, .NET 8, WinForms | Captures Windows Registry snapshots before & after software installs, diffs added/removed/modified keys & values, alerts on autostart persistence, and exports rollback `.reg` scripts. | [README](./tools/registry-time/README.md) |
 
 > More tools are added inside `tools/` as independent workspace packages sharing one convenient root build.
 
@@ -53,6 +54,16 @@ npm run dll-detective -- /path/to/app.exe --html ./reports/dll-report.html
 
 # Cross-compile single-file Windows x64 .exe (dist/win-x64/dll-detective.exe)
 npm run build:dll-detective:win
+```
+
+### RegistryTime
+
+```bash
+# Build single-file Windows x64 WinForms app (dist/win-x64/RegistryTime.exe)
+npm run build:registry-time:win
+
+# Run unit & diff engine tests
+npm test --workspace=@toolforge/registry-time
 ```
 
 ## Monorepo Scripts

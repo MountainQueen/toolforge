@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12</LangVersion>
+    <AssemblyName>RegistryTime</AssemblyName>
+    <RootNamespace>RegistryTime.App</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>ToolForge Contributors</Authors>
+    <Description>WinForms desktop tool for taking Windows Registry snapshots before and after installing software, inspecting every change, and generating rollback .reg scripts.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RegistryTime.Core\RegistryTime.Core.csproj" />
+  </ItemGroup>
+
+</Project>

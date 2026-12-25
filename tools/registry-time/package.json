@@ -1,0 +1,14 @@
+{
+  "name": "@toolforge/registry-time",
+  "version": "1.0.0",
+  "private": true,
+  "description": "C# / WinForms tool that captures Windows Registry snapshots before and after software installs and shows added, removed, and modified keys/values with rollback .reg export.",
+  "license": "MIT",
+  "scripts": {
+    "build": "dotnet build RegistryTime.sln -c Release",
+    "build:win-x64": "dotnet publish src/RegistryTime.App/RegistryTime.App.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o dist/win-x64",
+    "build:win-x64-standalone": "dotnet publish src/RegistryTime.App/RegistryTime.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -o dist/win-x64-standalone",
+    "test": "dotnet test tests/RegistryTime.Tests/RegistryTime.Tests.csproj -c Release",
+    "clean": "dotnet clean RegistryTime.sln && rm -rf dist src/RegistryTime.Core/bin src/RegistryTime.Core/obj src/RegistryTime.App/bin src/RegistryTime.App/obj tests/RegistryTime.Tests/bin tests/RegistryTime.Tests/obj"
+  }
+}

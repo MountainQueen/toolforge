@@ -19,6 +19,7 @@
     "demo:offline-tester": "node tools/offline-first-tester/dist/cli.bundle.mjs --demo",
     "dll-detective": "dotnet run --project tools/dll-detective/src/DllDetective/DllDetective.csproj -c Release --",
     "demo:dll-detective": "dotnet run --project tools/dll-detective/src/DllDetective/DllDetective.csproj -c Release -- --demo",
-    "build:dll-detective:win": "npm run build:win-x64 --workspace=@toolforge/dll-detective"
+    "build:dll-detective:win": "npm run build:win-x64 --workspace=@toolforge/dll-detective",
+    "build:registry-time:win": "npm run build:win-x64 --workspace=@toolforge/registry-time"
   }
 }
