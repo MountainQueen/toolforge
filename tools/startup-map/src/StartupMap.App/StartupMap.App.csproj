@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>12</LangVersion>
+    <AssemblyName>StartupMap</AssemblyName>
+    <RootNamespace>StartupMap.App</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>ToolForge Contributors</Authors>
+    <Description>C# / WPF desktop visualizer for Windows startup mechanisms (Scheduled Tasks, Services, Startup Folders, and Registry Run keys) with automatic change tracking since the last run.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\StartupMap.Core\StartupMap.Core.csproj" />
+  </ItemGroup>
+
+</Project>

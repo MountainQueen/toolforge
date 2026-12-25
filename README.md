@@ -10,6 +10,7 @@ An open-source monorepo of practical developer, testing, and reliability tools â
 | **[DLL Detective](./tools/dll-detective)** | C#, .NET 8, WinAPI | Reveals which DLLs a program loads, traces where they came from, checks digital signatures (`WinVerifyTrust` / Authenticode), and flags missing dependencies & side-loading risks. | [README](./tools/dll-detective/README.md) |
 | **[RegistryTime](./tools/registry-time)** | C#, .NET 8, WinForms | Captures Windows Registry snapshots before & after software installs, diffs added/removed/modified keys & values, alerts on autostart persistence, and exports rollback `.reg` scripts. | [README](./tools/registry-time/README.md) |
 | **[CrashLens](./tools/crash-lens)** | C#, .NET 8 | Collects post-mortem crash diagnostic bundles: exception chains, annotated call stacks, OS event logs, secret-redacted app logs, and system specs (`.zip` / HTML / JSON / Markdown). | [README](./tools/crash-lens/README.md) |
+| **[StartupMap](./tools/startup-map)** | C#, .NET 8, WPF | Visualizes Windows startup mechanisms (Scheduled Tasks, Auto-Start Services, Startup folders, Registry Run keys), tracks changes since last run, and flags suspicious persistence entries. | [README](./tools/startup-map/README.md) |
 
 > More tools are added inside `tools/` as independent workspace packages sharing one convenient root build.
 
@@ -78,6 +79,16 @@ npm run crash-lens -- watch --app MyApp --zip ./reports/crash.zip -- dotnet ./My
 
 # Cross-compile single-file Windows x64 .exe (dist/win-x64/crash-lens.exe)
 npm run build:crash-lens:win
+```
+
+### StartupMap
+
+```bash
+# Build single-file Windows x64 WPF desktop app (dist/win-x64/StartupMap.exe)
+npm run build:startup-map:win
+
+# Run unit & diff tests
+npm test --workspace=@toolforge/startup-map
 ```
 
 ## Monorepo Scripts

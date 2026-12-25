@@ -1,0 +1,14 @@
+{
+  "name": "@toolforge/startup-map",
+  "version": "1.0.0",
+  "private": true,
+  "description": "C# / WPF visualizer for Windows startup mechanisms (Tasks, Services, Startup folders, Run keys) with change tracking since the previous run.",
+  "license": "MIT",
+  "scripts": {
+    "build": "dotnet build StartupMap.sln -c Release",
+    "build:win-x64": "dotnet publish src/StartupMap.App/StartupMap.App.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o dist/win-x64",
+    "build:win-x64-standalone": "dotnet publish src/StartupMap.App/StartupMap.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -o dist/win-x64-standalone",
+    "test": "dotnet test tests/StartupMap.Tests/StartupMap.Tests.csproj -c Release",
+    "clean": "dotnet clean StartupMap.sln && rm -rf dist src/StartupMap.Core/bin src/StartupMap.Core/obj src/StartupMap.App/bin src/StartupMap.App/obj tests/StartupMap.Tests/bin tests/StartupMap.Tests/obj"
+  }
+}

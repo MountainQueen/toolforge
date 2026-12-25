@@ -23,6 +23,7 @@
     "build:registry-time:win": "npm run build:win-x64 --workspace=@toolforge/registry-time",
     "crash-lens": "dotnet run --project tools/crash-lens/src/CrashLens.Cli/CrashLens.Cli.csproj -c Release --",
     "demo:crash-lens": "dotnet run --project tools/crash-lens/src/CrashLens.Cli/CrashLens.Cli.csproj -c Release -- --demo",
-    "build:crash-lens:win": "npm run build:win-x64 --workspace=@toolforge/crash-lens"
+    "build:crash-lens:win": "npm run build:win-x64 --workspace=@toolforge/crash-lens",
+    "build:startup-map:win": "npm run build:win-x64 --workspace=@toolforge/startup-map"
   }
 }
